@@ -1,0 +1,26 @@
+{
+  "slug": "TropicTransformM",
+  "name": "Tropic Transform M",
+  "version": "2.0.0",
+  "license": "GPL-3.0-or-later",
+  "brand": "Warrior Audio Labs",
+  "author": "Warrior Audio Labs",
+  "authorEmail": "",
+  "authorUrl": "https://github.com/warrior-audio-labs",
+  "pluginUrl": "https://github.com/warrior-audio-labs/TropicTransformM",
+  "manualUrl": "https://github.com/warrior-audio-labs/TropicTransformM",
+  "sourceUrl": "https://github.com/warrior-audio-labs/TropicTransformM",
+  "donateUrl": "",
+  "changelogUrl": "",
+  "modules": [
+    {
+      "slug": "TropicTransformM",
+      "name": "Tropic Transform M",
+      "description": "Accessible real-time generative melody and bass transformer with eight parts.",
+      "tags": [
+        "Utility",
+        "Sequencer"
+      ]
+    }
+  ]
+}
