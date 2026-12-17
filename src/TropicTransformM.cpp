@@ -211,14 +211,17 @@ enum PoolField {
 
 struct TTMPoolKnobQuantity : ParamQuantity {
 	int slot = 1;
+	std::string getLabel() override;
 	std::string getDisplayValueString() override;
 };
 struct TTMPoolSelectQuantity : ParamQuantity {
 	int slot = 1;
+	std::string getLabel() override;
 	std::string getDisplayValueString() override;
 	void setDisplayValueString(std::string s) override;
 };
 struct TTMPoolSwitchQuantity : ParamQuantity {
+	std::string getLabel() override;
 	std::string getDisplayValueString() override;
 	void setDisplayValueString(std::string s) override;
 };
@@ -1097,6 +1100,43 @@ struct TropicTransformM : Module {
 	}
 };
 
+static std::string ttmPoolFieldLabel(int field, int kind, int slot) {
+	switch (field) {
+		case TTM_TRANSPOSE: return "Transpose semitones";
+		case TTM_TRANSVAR: return "Transpose variation semitones";
+		case TTM_SCALEIDX: return "Scale";
+		case TTM_ROOTSEL: return "Root";
+		case TTM_QVAR: return "Quantise variation degrees";
+		case TTM_ROOTMIDI: return "Invert root pitch";
+		case TTM_INVAR: return "Invert variation semitones";
+		case TTM_CENTRE: return "Fold centre note";
+		case TTM_RANGE: return "Fold range semitones";
+		case TTM_FOLDVAR: return "Fold centre variation semitones";
+		case TTM_MAXSTEP: return "Random walk max step semitones";
+		case TTM_WRANGE: return "Random walk range semitones";
+		case TTM_WINDOW: return "Turing window degrees";
+		case TTM_LOCKLEN: return "Turing lock length steps";
+		case TTM_CHANGE: return "Turing change percent";
+		case TTM_DENSITY: return "Density percent";
+		case TTM_REPEATS: return "Density repeats";
+		case TTM_RTRANSP: return "Repeat transpose semitones";
+		case TTM_DECAY: return "Repeat decay percent";
+		case TTM_AMOUNT: return "Part amount percent";
+		case TTM_ROLESEL: return "Part role";
+		case TTM_GATEMODE: return "Gate mode";
+		case TTM_GATELEN: return "Gate length percent";
+		case TTM_GLIDE: return "Glide milliseconds";
+		case TTM_DURBARS: return "Timeline duration bars";
+		case TTM_EXPIRY: return "Timeline on expiry";
+		case TTM_TARGET: return "Timeline target transform";
+		case TTM_TRANSSEL: return "Transform type";
+		default: break;
+	}
+	if (kind == 1) return string::f("Editor selector %d (not applicable)", slot);
+	if (kind == 2) return "Editor switch (not applicable)";
+	return string::f("Editor control %d (not applicable)", slot);
+}
+
 static std::string ttmPoolDisplay(TropicTransformM* m, int field, float v) {
 	(void) m;
 	if (field == TTM_NONE) return "Not applicable";
@@ -1144,6 +1184,24 @@ static std::string ttmPoolDisplay(TropicTransformM* m, int field, float v) {
 	}
 }
 
+std::string TTMPoolKnobQuantity::getLabel() {
+	auto* m = dynamic_cast<TropicTransformM*>(module);
+	if (!m) return string::f("Editor control %d", slot);
+	int f = m->poolField(m->curSection, m->parts[m->curPart].transform, 0, slot);
+	return ttmPoolFieldLabel(f, 0, slot);
+}
+std::string TTMPoolSelectQuantity::getLabel() {
+	auto* m = dynamic_cast<TropicTransformM*>(module);
+	if (!m) return string::f("Editor selector %d", slot);
+	int f = m->poolField(m->curSection, m->parts[m->curPart].transform, 1, slot);
+	return ttmPoolFieldLabel(f, 1, slot);
+}
+std::string TTMPoolSwitchQuantity::getLabel() {
+	auto* m = dynamic_cast<TropicTransformM*>(module);
+	if (!m) return "Editor switch";
+	int f = m->poolField(m->curSection, m->parts[m->curPart].transform, 2, 1);
+	return ttmPoolFieldLabel(f, 2, 1);
+}
 std::string TTMPoolKnobQuantity::getDisplayValueString() {
 	auto* m = dynamic_cast<TropicTransformM*>(module);
 	if (!m) return "Not applicable";
