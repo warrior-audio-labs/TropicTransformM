@@ -402,7 +402,7 @@ struct TropicTransformM : Module {
 		configButton(TRANSFORM_TRIGGER_PARAM, "Transform Trigger");
 		configSwitch(PROB_ENABLE_SWITCH_PARAM, 0.f, 1.f, 0.f, "Transform Probability Enable", {"Off", "On"});
 		configSwitch(SYNC_MODE_SELECTOR_PARAM, 0.f, 2.f, 0.f, "Timeline Sync Mode", {"Off", "Lead", "Follow"});
-		configParam<TTMStatusQuantity>(STATUS_PARAM, 0.f, 1.f, 0.f, "Transform Status");
+		configButton<TTMStatusQuantity>(STATUS_PARAM, "Transform status (read only)");
 		{
 			std::vector<std::string> labels;
 			for (int i = 1; i <= 8; i++) labels.push_back(string::f("Part %d", i));
@@ -1264,7 +1264,7 @@ struct TropicTransformMWidget : ModuleWidget {
 		addParam(createParamCentered<VCVButton>(Vec(150.f, 38.f), module, TropicTransformM::TRANSFORM_TRIGGER_PARAM));
 		addParam(createParamCentered<CKSS>(Vec(205.f, 38.f), module, TropicTransformM::PROB_ENABLE_SWITCH_PARAM));
 		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(260.f, 38.f), module, TropicTransformM::SYNC_MODE_SELECTOR_PARAM));
-		addParam(createParamCentered<RoundBlackKnob>(Vec(330.f, 38.f), module, TropicTransformM::STATUS_PARAM));
+		addParam(createParamCentered<VCVButton>(Vec(330.f, 38.f), module, TropicTransformM::STATUS_PARAM));
 
 		// Editor selectors y=82
 		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(60.f, 82.f), module, TropicTransformM::PART_SELECTOR_PARAM));
